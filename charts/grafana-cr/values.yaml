@@ -5,6 +5,11 @@ basicAuthPassword: "password"
 # Pin the Grafana version deployed by the operator. When empty, the operator's built-in default applies
 version: ""
 
+# Override the grafana container's imagePullPolicy. The operator hardcodes
+# IfNotPresent; set "Always" when using a floating tag (version: "13.0")
+# so every pod start re-resolves the tag to the current patch release.
+imagePullPolicy: ""
+
 logLevel: "warn"
 
 oauthProxy:
